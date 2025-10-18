@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Roulette Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="video-background">
+        <video id="background-video" autoplay muted loop>
+            <source src="assets/casino-background.mp4" type="video/mp4">
+            <!-- Placeholder video - replace with actual casino background video -->
+        </video>
+    </div>
+
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Video Roulette</h1>
+            <div class="balance">
+                <span>Balance: $</span>
+                <span id="player-balance">1000</span>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <div class="roulette-wheel-container">
+                <div class="roulette-wheel" id="roulette-wheel">
+                    <div class="wheel-center"></div>
+                    <div class="wheel-numbers"></div>
+                    <div class="wheel-pointer"></div>
+                </div>
+                <button id="spin-button" class="spin-button">SPIN</button>
+            </div>
+
+            <div class="betting-board">
+                <div class="betting-grid">
+                    <!-- Numbers 0-36 -->
+                    <div class="number zero" data-number="0">0</div>
+                    
+                    <!-- First row -->
+                    <div class="number red" data-number="1">1</div>
+                    <div class="number black" data-number="2">2</div>
+                    <div class="number red" data-number="3">3</div>
+                    <!-- Add more numbers... -->
+                    
+                    <!-- Outside bets -->
+                    <div class="outside-bet red-bet" data-bet="red">RED</div>
+                    <div class="outside-bet black-bet" data-bet="black">BLACK</div>
+                    <div class="outside-bet even-bet" data-bet="even">EVEN</div>
+                    <div class="outside-bet odd-bet" data-bet="odd">ODD</div>
+                    <div class="outside-bet low-bet" data-bet="1-18">1-18</div>
+                    <div class="outside-bet high-bet" data-bet="19-36">19-36</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="betting-controls">
+            <div class="chip-selector">
+                <div class="chip" data-value="1">$1</div>
+                <div class="chip" data-value="5">$5</div>
+                <div class="chip selected" data-value="10">$10</div>
+                <div class="chip" data-value="25">$25</div>
+                <div class="chip" data-value="100">$100</div>
+            </div>
+            
+            <div class="bet-info">
+                <div>Total Bet: $<span id="total-bet">0</span></div>
+                <button id="clear-bets">Clear Bets</button>
+            </div>
+        </div>
+
+        <div class="game-history">
+            <h3>Recent Numbers</h3>
+            <div id="history-numbers"></div>
+        </div>
+    </div>
+
+    <audio id="spin-sound" preload="auto">
+        <source src="assets/roulette-spin.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="win-sound" preload="auto">
+        <source src="assets/win-sound.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
